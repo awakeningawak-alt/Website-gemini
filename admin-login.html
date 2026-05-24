@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - MailCore</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body style="background: #F9FAFB;">
+    <div class="app-container">
+        <div style="background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%); height: 180px; border-radius: 0 0 32px 32px; display: flex; justify-content: center; align-items: center; flex-direction: column; color: #FFFFFF;">
+            <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 14px; display: flex; justify-content: center; align-items: center; margin-bottom: 10px;">
+                <i data-lucide="shield-alert" style="width: 28px; height: 28px;"></i>
+            </div>
+            <h2 style="font-size: 18px; font-weight: 800; letter-spacing: 1px;">MAILCORE CONTROL</h2>
+        </div>
+
+        <main class="dashboard-content" style="margin-top: -40px; padding: 0 16px;">
+            <div class="input-data-card">
+                <div class="input-data-header" style="margin-bottom: 20px;">
+                    <h3>Masuk Admin Panel</h3>
+                    <p>Masukkan kredensial otorisasi admin.</p>
+                </div>
+
+                <div id="loginError" style="display: none; background: #FEE2E2; color: #EF4444; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 14px; align-items: center; gap: 8px;">
+                    <i data-lucide="x-circle" style="width: 16px; height: 16px;"></i>
+                    <span>Nomor atau Password salah!</span>
+                </div>
+
+                <form onsubmit="event.preventDefault(); handleAdminLogin();">
+                    <div class="admin-form-group">
+                        <label>Nomor WhatsApp Admin</label>
+                        <input type="text" id="adminPhone" placeholder="Masukkan nomor admin" required>
+                    </div>
+                    <div class="admin-form-group" style="margin-bottom: 24px;">
+                        <label>Password Akun</label>
+                        <input type="password" id="adminPassword" placeholder="••••••" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Otorisasi Masuk</button>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script>
+        lucide.createIcons();
+        function handleAdminLogin() {
+            const phone = document.getElementById('adminPhone').value;
+            const pass = document.getElementById('adminPassword').value;
+            if (phone === 'admin123' && pass === 'admin panel') {
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                document.getElementById('loginError').style.display = 'flex';
+            }
+        }
+    </script>
+</body>
+</html>

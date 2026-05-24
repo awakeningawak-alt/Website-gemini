@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - MailCore</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body style="background: #F3F4F6;">
+    <div class="app-container">
+        <nav class="navbar-top">
+            <div class="navbar-brand">
+                <div class="navbar-brand-icon" style="background: var(--primary-purple); color:#FFF;"><i data-lucide="shield"></i></div>
+                <span class="navbar-brand-name">ADMIN PANEL</span>
+            </div>
+            <a href="admin-login.html" class="btn-faq" style="color: #EF4444; border-color: rgba(239,68,68,0.2);">Keluar</a>
+        </nav>
+
+        <main class="dashboard-content">
+            <section class="admin-stats-grid">
+                <div class="stat-card-box"><p>Total User</p><h3>2.599 User</h3></div>
+                <div class="stat-card-box"><p>Rate Aktif</p><h3 style="color: var(--primary-purple);">Rp 5.000</h3></div>
+            </section>
+
+            <!-- Pending Storan -->
+            <section class="input-data-card" style="margin-bottom: 16px;">
+                <div class="group-title" style="margin-bottom: 12px;"><i data-lucide="mail"></i><span>Pending Storan Gmail</span></div>
+                <div class="history-item" style="flex-direction: column; align-items: stretch; background: #FFFDF5; border: 1px solid #FEF3C7;" id="storanCard">
+                    <p style="font-size:13px; font-weight:700;">15 Email (Rp 75.000)</p>
+                    <p style="font-size:12px; color:var(--text-muted);">User: 081299887766</p>
+                    <div class="btn-action-group">
+                        <button class="btn-adm acc" onclick="this.closest('.history-item').innerHTML='<p style=\'color:#065F46; font-weight:700; text-align:center;\'>Berhasil di ACC</p>'">ACC</button>
+                        <button class="btn-adm rej" onclick="this.closest('.history-item').innerHTML='<p style=\'color:#991B1B; font-weight:700; text-align:center;\'>Ditolak</p>'">Tolak</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pending Withdrawal -->
+            <section class="input-data-card" style="margin-bottom: 16px;">
+                <div class="group-title" style="margin-bottom: 12px;"><i data-lucide="wallet"></i><span>Pending Withdraw</span></div>
+                <div class="history-item" style="flex-direction: column; align-items: stretch; background: #FFFDF5; border: 1px solid #FEF3C7;">
+                    <p style="font-size:13px; font-weight:700;">Rp 12.000</p>
+                    <p style="font-size:12px; color:var(--text-muted);">DANA &bull; 087865432942</p>
+                    <div class="btn-action-group">
+                        <button class="btn-adm acc" onclick="this.closest('.history-item').innerHTML='<p style=\'color:#065F46; font-weight:700; text-align:center;\'>Withdraw Cair</p>'">ACC Selesai</button>
+                        <button class="btn-adm rej" onclick="this.closest('.history-item').innerHTML='<p style=\'color:#991B1B; font-weight:700; text-align:center;\'>WD Ditolak</p>'">Tolak</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Referral Table -->
+            <div class="section-header" style="margin-bottom: 12px;"><h3>Data Undang Teman</h3></div>
+            <section class="admin-table-container">
+                <table class="adm-table">
+                    <thead><tr><th>Pengundang</th><th>Teman</th><th>Bonus</th></tr></thead>
+                    <tbody>
+                        <tr><td>081234567890</td><td>085711223344</td><td style="color:#10B981;">+Rp 3.000</td></tr>
+                        <tr><td>081234567890</td><td>089988776655</td><td style="color:#10B981;">+Rp 3.000</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

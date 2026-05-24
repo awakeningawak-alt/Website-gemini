@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setor Gmail - MailCore</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Sticky Header Navigation -->
+        <nav class="navbar-top">
+            <div class="navbar-brand">
+                <div class="navbar-brand-icon"><i data-lucide="mail"></i></div>
+                <span class="navbar-brand-name">MAILCORE</span>
+            </div>
+            <a href="#" class="btn-faq"><i data-lucide="help-circle" style="width: 16px; height: 16px;"></i> FAQ</a>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-content">
+            <!-- Hero Info Banner Section -->
+            <section class="hero-banner">
+                <div class="status-badge"><span class="status-dot"></span> BUKA &bull; STORAN ACTIVE</div>
+                <h2 class="hero-title">STORAN DATA GMAIL</h2>
+                
+                <!-- Info Badges Block -->
+                <div class="hero-sub-info">
+                    <div class="sub-info-card">
+                        <div class="sub-info-label"><i data-lucide="calendar"></i> Tanggal</div>
+                        <div class="sub-info-value" id="currentDateText">24 May 2026</div>
+                    </div>
+                    <div class="sub-info-card">
+                        <div class="sub-info-label"><i data-lucide="tag"></i> Rate</div>
+                        <div class="sub-info-value">Rp 5.000</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rules Guideline Alert Card Section -->
+            <section class="rules-card">
+                <div class="rules-header">
+                    <i data-lucide="alert-triangle"></i>
+                    <span>Aturan Setoran</span>
+                </div>
+                <ol class="rules-list">
+                    <li>Gmail harus fresh - no bekas!</li>
+                    <li>Nama depan Bebas</li>
+                    <li>Nama belakang Harus : aisar</li>
+                    <li>Max angka 1-3 angka gmail</li>
+                    <li>Password wajib : aass1122</li>
+                    <li>No doble gmail</li>
+                </ol>
+                <div class="rules-text-block">
+                    - Storan buat hari senin, boleh stor sekarang buat ngestok gmail!!<br>
+                    - No gmail bekas dan doble gmail dan tidak boleh gmail tulisan doang, harus terdaftar di gmail!!!.
+                </div>
+                <div class="rules-example-block">
+                    contoh gmail yang benar :<br>
+                    ibrohimaisar@gmail.com<br>
+                    ilhamaisar91@gmail.com
+                </div>
+            </section>
+
+            <!-- Input Form Account Sheet Section -->
+            <section class="input-data-card">
+                <div class="input-data-header">
+                    <h3>Daftar Email (1 baris per akun)</h3>
+                    <p>Format: <code>email@gmail.com|password</code></p>
+                </div>
+
+                <form id="submissionForm" action="#" method="POST" onsubmit="event.preventDefault(); alert('Setoran berhasil dikirim! Menunggu konfirmasi admin panel.'); this.reset(); calculateEmailRows();">
+                    <div class="textarea-wrapper">
+                        <textarea id="emailDataInput" placeholder="contoh1@gmail.com|pass1&#10;contoh2@gmail.com|pass2" oninput="calculateEmailRows()"></textarea>
+                    </div>
+
+                    <!-- Counter Indicator Info Bar -->
+                    <div class="counter-row">
+                        <span id="emailCountLabel">0 email</span>
+                        <span class="total-payout-estimate" id="estimatedPayoutLabel">≈ Rp 0</span>
+                    </div>
+
+                    <!-- Submit Action Button -->
+                    <button type="submit" class="btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;">
+                        <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+                        Kirim Setoran
+                    </button>
+                </form>
+            </section>
+        </main>
+
+        <!-- System Core Bottom Navigation Layout Bar -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item"><div class="nav-icon-container"><i data-lucide="house"></i></div><span>Home</span></a>
+            <a href="setor.html" class="nav-item active"><div class="nav-icon-container"><i data-lucide="send"></i></div><span>Setor</span></a>
+            <a href="riwayat.html" class="nav-item"><div class="nav-icon-container"><i data-lucide="history"></i></div><span>Riwayat</span></a>
+            <a href="cs.html" class="nav-item"><div class="nav-icon-container"><i data-lucide="headset"></i></div><span>CS</span></a>
+            <a href="info.html" class="nav-item"><div class="nav-icon-container"><i data-lucide="newspaper"></i></div><span>Info</span></a>
+        </nav>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        const RATE_PER_EMAIL = 5000;
+
+        function calculateEmailRows() {
+            const textarea = document.getElementById('emailDataInput');
+            const lines = textarea.value.split('\n');
+            const validLines = lines.filter(line => line.trim() !== '');
+            
+            const totalEmails = validLines.length;
+            const estimatedPayout = totalEmails * RATE_PER_EMAIL;
+
+            document.getElementById('emailCountLabel').innerText = `${totalEmails} email`;
+            document.getElementById('estimatedPayoutLabel').innerText = `≈ Rp ${estimatedPayout.toLocaleString('id-ID')}`;
+        }
+    </script>
+</body>
+</html>

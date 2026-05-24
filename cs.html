@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Service - MailCore</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Sticky Header Navigation -->
+        <nav class="navbar-top">
+            <div class="navbar-brand">
+                <div class="navbar-brand-icon"><i data-lucide="mail"></i></div>
+                <span class="navbar-brand-name">MAILCORE</span>
+            </div>
+            <a href="#" class="btn-faq"><i data-lucide="help-circle" style="width: 16px; height: 16px;"></i> FAQ</a>
+        </nav>
+
+        <!-- Main Viewport Area -->
+        <main class="dashboard-content">
+            <h2 class="page-title" style="text-align: center; margin-bottom: 4px;">Customer Service</h2>
+            <p class="cs-subtitle">Pilih kanal bantuan yang kamu inginkan</p>
+
+            <section class="cs-channels-container">
+                <!-- WhatsApp Channel -->
+                <a href="https://wa.me/6283121811008" target="_blank" class="cs-channel-card whatsapp">
+                    <div class="cs-channel-meta">
+                        <div class="cs-channel-icon-bg"><i data-lucide="message-square"></i></div>
+                        <div class="cs-channel-details">
+                            <div class="channel-tag">Live Chat</div>
+                            <div class="channel-title">BANTUAN WHATSAPP</div>
+                            <div class="channel-link-text">wa.me/6283121811008</div>
+                        </div>
+                    </div>
+                    <i data-lucide="arrow-right" style="width: 18px; height: 18px; opacity: 0.8;"></i>
+                </a>
+
+                <!-- Telegram Channel -->
+                <a href="https://t.me/mailcore2026" target="_blank" class="cs-channel-card telegram">
+                    <div class="cs-channel-meta">
+                        <div class="cs-channel-icon-bg"><i data-lucide="send"></i></div>
+                        <div class="cs-channel-details">
+                            <div class="channel-tag">Channel</div>
+                            <div class="channel-title">BANTUAN TELEGRAM</div>
+                            <div class="channel-link-text">t.me/mailcore2026</div>
+                        </div>
+                    </div>
+                    <i data-lucide="arrow-right" style="width: 18px; height: 18px; opacity: 0.8;"></i>
+                </a>
+            </section>
+
+            <!-- FAQ Accordion Box -->
+            <div class="section-header" style="margin-bottom: 14px; margin-top: 24px;">
+                <h3 class="section-title"><i data-lucide="help-circle" style="color: var(--primary-purple);"></i> FAQ — Pertanyaan Umum</h3>
+            </div>
+
+            <section class="faq-accordion-list">
+                <div class="faq-item">
+                    <button class="faq-trigger-btn" onclick="toggleFaqAccordion(this)">
+                        <span>Bagaimana cara setor Gmail?</span>
+                        <i data-lucide="chevron-down" style="width: 16px; height: 16px;"></i>
+                    </button>
+                    <div class="faq-panel-content">
+                        <p>Masuk ke menu Setor, baca aturan format penulisan, lalu masukkan data email dan password Anda pada boks teks yang disediakan.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger-btn" onclick="toggleFaqAccordion(this)">
+                        <span>Kapan saldo saya masuk?</span>
+                        <i data-lucide="chevron-down" style="width: 16px; height: 16px;"></i>
+                    </button>
+                    <div class="faq-panel-content">
+                        <p>Proses pengecekan dilakukan otomatis berkala oleh admin. Saldo akan langsung terupdate setelah status disetujui.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- System Core Bottom Navigation Layout Bar -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item"><div class="nav-icon-container"><i data-lucide="house"></i></div><span>Home</span></a>
+            <a href="setor.html" class="nav-item"><div class="nav-icon-container"><i data-lucide="send"></i></div><span>Setor</span></a>
+            <a href="riwayat.html" class="nav-item"><div class="nav-icon-container"><i data-lucide="history"></i></div><span>Riwayat</span></a>
+            <a href="cs.html" class="nav-item active"><div class="nav-icon-container"><i data-lucide="headset"></i></div><span>CS</span></a>
+            <a href="info.html" class="nav-item"><div class="nav-icon-container"><i data-lucide="newspaper"></i></div><span>Info</span></a>
+        </nav>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        function toggleFaqAccordion(button) {
+            const faqItem = button.parentElement;
+            const contentPanel = faqItem.querySelector('.faq-panel-content');
+            const isOpen = faqItem.classList.contains('open');
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('open');
+                item.querySelector('.faq-panel-content').style.maxHeight = null;
+            });
+            
+            if (!isOpen) {
+                faqItem.classList.add('open');
+                contentPanel.style.maxHeight = contentPanel.scrollHeight + "px";
+            }
+        }
+    </script>
+</body>
+</html>

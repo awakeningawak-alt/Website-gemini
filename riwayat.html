@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Aktivitas - MailCore</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Sticky Header Navigation -->
+        <nav class="navbar-top">
+            <div class="navbar-brand">
+                <div class="navbar-brand-icon"><i data-lucide="mail"></i></div>
+                <span class="navbar-brand-name">MAILCORE</span>
+            </div>
+            <a href="#" class="btn-faq"><i data-lucide="help-circle" style="width: 16px; height: 16px;"></i> FAQ</a>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-content">
+            <h2 class="page-title">Aktivitas</h2>
+
+            <!-- Tab Switcher -->
+            <div class="tab-container">
+                <button class="tab-btn active"><i data-lucide="history" style="width: 16px; height: 16px;"></i> Riwayat</button>
+                <button class="tab-btn"><i data-lucide="trophy" style="width: 16px; height: 16px;"></i> Peringkat</button>
+            </div>
+
+            <!-- GROUP 1: SETORAN EMAIL -->
+            <section class="history-group">
+                <div class="group-title">
+                    <i data-lucide="mail"></i><span>Setoran</span>
+                </div>
+
+                <div class="history-list">
+                    <div class="history-item">
+                        <div class="history-info">
+                            <div class="main-info">4 email</div>
+                            <div class="sub-meta">18 May 2026 17:36</div>
+                        </div>
+                        <span class="status-badge-inline reject"><i data-lucide="x-circle"></i> Reject</span>
+                    </div>
+
+                    <div class="history-item">
+                        <div class="history-info">
+                            <div class="main-info">4 email</div>
+                            <div class="sub-meta">18 May 2026 17:32</div>
+                        </div>
+                        <span class="status-badge-inline reject"><i data-lucide="x-circle"></i> Reject</span>
+                    </div>
+
+                    <div class="history-item">
+                        <div class="history-info">
+                            <div class="main-info">2 email</div>
+                            <div class="sub-meta">15 May 2026 14:32</div>
+                            <span class="income-text">+Rp 9.000</span>
+                        </div>
+                        <span class="status-badge-inline sukses"><i data-lucide="check-circle"></i> Sukses</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GROUP 2: PENARIKAN SALDO -->
+            <section class="history-group">
+                <div class="group-title">
+                    <i data-lucide="wallet"></i><span>Penarikan</span>
+                </div>
+
+                <div class="history-list">
+                    <div class="history-item">
+                        <div class="history-info">
+                            <div class="main-info">Rp 12.000</div>
+                            <div class="sub-meta">DANA &bull; 087865432942</div>
+                            <div class="sub-meta" style="margin-top: 2px;">16 May 2026 21:54</div>
+                        </div>
+                        <span class="status-badge-inline pending"><i data-lucide="clock"></i> Pending</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- System Core Bottom Navigation Layout Bar -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item"><div class="nav-icon-container"><i data-lucide="house"></i></div><span>Home</span></a>
+            <a href="setor.html" class="nav-item"><div class="nav-icon-container"><i data-lucide="send"></i></div><span>Setor</span></a>
+            <a href="riwayat.html" class="nav-item active"><div class="nav-icon-container"><i data-lucide="history"></i></div><span>Riwayat</span></a>
+            <a href="cs.html" class="nav-item"><div class="nav-icon-container"><i data-lucide="headset"></i></div><span>CS</span></a>
+            <a href="info.html" class="nav-item"><div class="nav-icon-container"><i data-lucide="newspaper"></i></div><span>Info</span></a>
+        </nav>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
